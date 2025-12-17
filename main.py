@@ -5,7 +5,7 @@ from tensorflow.keras.preprocessing import sequence
 from tensorflow.keras.models import load_model
 word_index = imdb.get_word_index()
 reverse_word_index = {value: key for key, value in word_index.items()}
-model = load_model('simple_rnn_imdb.h5')
+model = load_model('simple_rnn_imdb.keras')
 def decode_review(encoded_review):
     return ' '.join([reverse_word_index.get(i - 3, '?') for i in encoded_review])
 def preprocess_text(text):
@@ -24,4 +24,5 @@ if st.button('Classify'):
     st.write(f'Sentiment: {sentiment}')
     st.write(f'Prediction Score: {prediction[0][0]}')
 else:
+
     st.write('Please enter a movie review.')
